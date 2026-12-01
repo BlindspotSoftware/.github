@@ -62,7 +62,8 @@ jobs:
           GITLEAKS: ${{ runner.temp }}/gitleaks
           RANGE: ${{ steps.range.outputs.range }}
           LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
-          LEAK_GUARD_FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          # Dependabot's runs get Dependabot secrets only, fork pull requests none.
+          LEAK_GUARD_NO_SECRETS: ${{ github.actor == 'dependabot[bot]' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
         run: ../tools/scripts/leak-guard.sh "$RANGE"
 
       - name: DCO

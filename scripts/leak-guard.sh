@@ -15,8 +15,8 @@ if [ -n "$range" ]; then
   "$gitleaks" git . --log-opts="$range" --verbose --redact --no-banner || failed=1
 fi
 
-if [ "${LEAK_GUARD_FORK_PR:-false}" = true ]; then
-  echo "::notice::A pull request from a fork gets no secrets, so the next push to the default branch checks the denylist."
+if [ "${LEAK_GUARD_NO_SECRETS:-false}" = true ]; then
+  echo "::notice::Fork pull requests and Dependabot get no org secrets, so the push that merges this checks the denylist."
 elif [ -z "${denylist//[[:space:]]/}" ]; then
   echo "::error::LEAK_DENYLIST is empty"
   failed=1

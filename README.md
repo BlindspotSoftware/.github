@@ -19,7 +19,7 @@ jobs:
     secrets: inherit
 ```
 
-Pull requests from forks get no secrets, so they skip the denylist; the next push to the default branch checks it.
+Pull requests from forks get no secrets and Dependabot gets only Dependabot secrets, so both skip the denylist; the push that merges them checks it.
 
 ## When it fails
 

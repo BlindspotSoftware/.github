@@ -55,7 +55,7 @@ expect_output() {
   fi
 }
 
-export LEAK_DENYLIST=$denied LEAK_GUARD_FORK_PR=false
+export LEAK_DENYLIST=$denied LEAK_GUARD_NO_SECRETS=false
 
 repo clean
 change README.md "nothing to see" --signoff
@@ -85,8 +85,8 @@ expect_output no denylisted-not-printed "$denied"
 LEAK_DENYLIST=$'\n  \n' expect fail empty-denylist "$scripts/leak-guard.sh" main~1..main
 expect_output yes empty-denylist-says-so "LEAK_DENYLIST is empty"
 
-LEAK_DENYLIST='' LEAK_GUARD_FORK_PR=true expect pass fork-pr-skips-denylist "$scripts/leak-guard.sh" main~1..main
-expect_output yes fork-pr-notice "gets no secrets"
+LEAK_DENYLIST='' LEAK_GUARD_NO_SECRETS=true expect pass no-secrets-skips-denylist "$scripts/leak-guard.sh" main~1..main
+expect_output yes no-secrets-notice "get no org secrets"
 
 repo unsigned
 change feature.go "package feature"
